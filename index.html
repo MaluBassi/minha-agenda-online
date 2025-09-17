@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Agenda Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Agenda • Malu</h1>
+      <div class="top-actions">
+        <button id="exportBtn" class="btn small">Exportar JSON</button>
+        <button id="clearBtn" class="btn small ghost">Limpar tudo</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Calendário -->
+      <section class="panel calendar-panel">
+        <div class="panel-header">
+          <h2>Calendário</h2>
+          <div class="month-controls">
+            <button id="prevMonth">‹</button>
+            <span id="monthLabel"></span>
+            <button id="nextMonth">›</button>
+          </div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </section>
+
+      <!-- Tarefas -->
+      <section class="panel tasks-panel">
+        <div class="panel-header">
+          <h2>Minhas tarefas <span class="badge">destaque</span></h2>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskTitle" placeholder="Título da tarefa (ex: estudar cálculo)" required>
+          <input type="date" id="taskDate">
+          <select id="taskPriority">
+            <option value="low">Normal</option>
+            <option value="high">Importante</option>
+          </select>
+          <button class="btn">Adicionar</button>
+        </form>
+
+        <div class="task-lists">
+          <div>
+            <h3>Próximas</h3>
+            <ul id="upcomingList" class="task-list"></ul>
+          </div>
+
+          <div>
+            <h3>Destaques</h3>
+            <ul id="importantList" class="task-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer -->
+      <section class="panel timer-panel">
+        <div class="panel-header">
+          <h2>Tempos de estudo</h2>
+        </div>
+        <div class="timer-row">
+          <div class="study-timer">
+            <h3>Timer de estudo</h3>
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div class="timer-controls">
+              <button id="startTimer" class="btn">Iniciar</button>
+              <button id="pauseTimer" class="btn ghost">Pausar</button>
+              <button id="resetTimer" class="btn ghost">Zerar</button>
+            </div>
+            <div class="session-controls">
+              <input id="sessionLabel" placeholder="Assunto (ex: Física Vestibular)">
+              <button id="saveSession" class="btn small">Salvar sessão</button>
+            </div>
+          </div>
+
+          <div class="study-log">
+            <h3>Histórico de estudos</h3>
+            <ul id="studyHistory" class="history-list"></ul>
+            <h4>Horas totais por assunto</h4>
+            <ul id="hoursBySubject" class="history-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alertas -->
+      <section class="panel sidebar-panel">
+        <div class="panel-header">
+          <h2>Alertas & Histórico</h2>
+        </div>
+        <div class="alerts">
+          <h3>Prazos próximos</h3>
+          <ul id="dueSoon" class="alert-list"></ul>
+        </div>
+
+        <div class="history">
+          <h3>Histórico (últimas 50 ações)</h3>
+          <ul id="actionHistory" class="history-list"></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <small>Feito com carinho. Rosa é vida ❤️</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Revisar matemática", "date": "2025-09-20", "priority": "high" },
+    { "id": 2, "title": "Prática de redação", "date": "2025-09-22", "priority": "low" }
+  ],
+  "history": [],
+  "sessions": []
+}
